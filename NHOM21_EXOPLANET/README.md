@@ -1,15 +1,20 @@
-# Nhóm 21 — Exoplanet
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-> Trạng thái: thư mục chia sẻ đã được tạo trên nhánh `upload-nhom21-exoplanet`; mã nguồn và tài nguyên **chưa được tải lên**. Không sử dụng nhánh này để chạy dự án cho đến khi tải đủ file.
+# Run and deploy your AI Studio app
 
-Nguồn: `NHOM21DETAI_EXOPLANET_FULL.zip`.
+This contains everything you need to run your app locally.
 
-## Hướng dẫn khi tải mã nguồn lên
+View your app in AI Studio: https://ai.studio/apps/9f5c4ceb-7003-461b-835e-2df0077fc39e
 
-1. Giải nén ZIP trên máy.
-2. Dùng bộ mã nguồn ở cấp gốc ZIP (gồm `src/`, `public/`, `server.ts`, `package.json`, v.v.).
-3. Không tải lên `.aistudio/`, `data/`, bản dự phòng `NEXUS_PROJECT/`, hoặc file chứa API key.
-4. Tải toàn bộ mã nguồn vào thư mục `NHOM21_EXOPLANET/` trên nhánh này.
-5. Tạo Pull Request vào `main` sau khi kiểm tra đủ nội dung.
+## Run Locally
 
-Để chạy sau khi tải đủ: `npm install` và `npm run dev`. Sử dụng `.env.example` làm mẫu cấu hình; không công khai khóa bí mật.
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

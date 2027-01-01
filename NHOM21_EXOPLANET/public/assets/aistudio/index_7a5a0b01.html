@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHOM21_DETAI · Nexus Game Studio &amp; The Future</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#0a1018;
+ --panel:#14202c;
+ --line:#304252;
+ --gold:#e9c78c;
+ --mint:#a6f2d1;
+ --text:#fcf5e9;
+ --muted:#b8c5cf;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 78% 8%,#233a42,transparent 52%),radial-gradient(ellipse at 14% 0%,#1d3346 0%,#0b131d 55%,#0a1018 100%);
+ color:var(--text);
+ font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+ min-height:100vh;
+}
+header,main{max-width:1240px;margin:auto;padding:18px clamp(16px,4vw,36px)}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ border-bottom:1px solid #ffffff1a;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{padding:8px 12px;background:var(--gold);color:#201d17;border-radius:8px;font-weight:900;letter-spacing:.05em}
+.brand strong{display:block;font-size:16px}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.hero{
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:24px;
+ align-items:center;
+ margin-top:24px;
+}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.04em;margin:0 0 12px}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn,button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ font:inherit;
+ padding:10px 16px;
+ border-radius:9px;
+ border:1px solid #445c70;
+ background:#1b2d3d;
+ color:var(--text);
+ text-decoration:none;
+ cursor:pointer;
+ font-weight:600;
+ transition:background .15s,border-color .15s,transform .12s;
+}
+.btn:hover,button:hover{background:#274056;border-color:var(--gold)}
+.btn.primary,button.primary{background:var(--gold);border-color:var(--gold);color:#1f1b15;font-weight:700}
+.btn.primary:hover,button.primary:hover{background:#f3d49d}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:#0f231e;font-weight:700}
+.btn.neon{background:linear-gradient(135deg,#2a1458,#0d354d);border-color:#b84dff;color:#aef7ff;box-shadow:0 0 18px rgba(184,77,255,.28)}
+.btn.neon:hover{border-color:#00e5ff;box-shadow:0 0 24px rgba(0,229,255,.45)}
+.panel{
+ background:linear-gradient(150deg,#182736,#101a25 74%);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:18px;
+ box-shadow:0 18px 36px #04090f55;
+}
+.highlights{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-top:18px;
+}
+.stat-box{background:#172735;border:1px solid #2e4254;border-radius:10px;padding:12px}
+.stat-box strong{display:block;color:var(--mint);font-size:20px}
+.stat-box span{font-size:12px;color:var(--muted)}
+.video-section{margin-top:26px}
+.video-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+video{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#000;
+ border-radius:12px;
+ display:block;
+ border:1px solid #3c5366;
+}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+#time{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.scenes button{justify-content:flex-start;text-align:left;font-size:13px;padding:9px 12px}
+.scenes button.active{background:var(--gold);border-color:var(--gold);color:#1e1b14;font-weight:700}
+.portal-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:14px;
+ margin-top:24px;
+}
+.portal-card{
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ background:linear-gradient(155deg,#172635,#111c27);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:18px;
+ color:inherit;
+ text-decoration:none;
+ transition:border-color .15s,transform .15s;
+}
+.portal-card:hover{border-color:var(--mint);transform:translateY(-2px)}
+.portal-card .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.portal-card strong{display:block;font-size:17px;margin-bottom:6px}
+.portal-card small{display:block;color:var(--muted);font-size:13px}
+footer{max-width:1240px;margin:24px auto 0;padding:18px clamp(16px,4vw,36px) 32px;border-top:1px solid #ffffff18;color:var(--muted);font-size:13px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .highlights{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <span class="logo" aria-hidden="true">N</span>
+  <div>
+   <strong>NEXUS GAME STUDIO</strong>
+   <small>Đề tài Nhóm 21 · Cổng thông tin &amp; Điều hành 3D</small>
+  </div>
+ </div>
+ <div class="cta-row" style="margin-top:0">
+  <a class="btn neon" href="http://127.0.0.1:8765/dance">Nexus Dance Studio</a>
+  <a class="btn primary" href="http://127.0.0.1:8765/">Mở Hệ thống điều hành (8765)</a>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div>
+   <p class="eyebrow">NEXUS – THE FUTURE · CỔNG TRANG CHỦ</p>
+   <h1>Trụ sở Nexus Game Studio</h1>
+   <p class="muted">Hệ thống mô phỏng và điều hành trụ sở 3D gồm 7 tầng, 28 nhân viên, tích hợp đầy đủ quy trình giao việc, duyệt hồ sơ, họp tiến độ, báo cáo điều hành và đồng bộ dữ liệu tập trung qua SQLite.</p>
+   <div class="cta-row">
+    <a class="btn primary" href="http://127.0.0.1:8765/">Vào Nexus Unified (Chủ tịch &amp; Giám đốc)</a>
+    <a class="btn neon" href="http://127.0.0.1:8765/dance">Vào Nexus Dance Studio (Neon)</a>
+    <a class="btn" href="#future-film">Xem phim Nexus – The Future</a>
+   </div>
+   <div class="highlights">
+    <div class="stat-box"><strong>7 tầng · 28 nhân sự</strong><span>Mô hình 3D tương tác trực tiếp</span></div>
+    <div class="stat-box"><strong>SQLite đồng bộ</strong><span>Lưu nhân sự, việc, dự án, hồ sơ</span></div>
+    <div class="stat-box"><strong>Không cần API key</strong><span>Vận hành đầy đủ trên localhost</span></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Hướng dẫn truy cập nhanh</h2>
+   <p class="muted" style="font-size:14px">1. Chạy file <code>start_nexus.bat</code> hoặc chạy <code>python server.py</code> trong thư mục <code>Nexus_Unified</code>.</p>
+   <p class="muted" style="font-size:14px">2. Truy cập <a href="http://127.0.0.1:8765/" style="color:var(--mint)">http://127.0.0.1:8765/</a> để điều hành trực tiếp với Chủ tịch &amp; Giám đốc.</p>
+   <p class="muted" style="font-size:14px;margin-bottom:0">3. Xem phim giới thiệu bên dưới hoặc mở các bản HTML độc lập khi không chạy backend.</p>
+  </div>
+ </section>
+
+ <section class="panel video-section" id="future-film">
+  <div class="video-head">
+   <div>
+    <p class="eyebrow">PHIM GIỚI THIỆU / 01</p>
+    <h2 style="margin:0">Nexus – The Future</h2>
+    <p class="muted" style="margin:4px 0 0">Phim minh họa toàn cảnh trụ sở và quy trình sản xuất Nexus Game Studio.</p>
+   </div>
+   <a class="btn" href="Nexus_phim/index.html">Mở trình phát riêng</a>
+  </div>
+  <video id="film" controls playsinline preload="metadata" src="Nexus_phim/assets/film.mp4"></video>
+  <div class="toolbar">
+   <button id="play" type="button" class="primary">Phát / Dừng</button>
+   <button id="full" type="button">Toàn màn hình</button>
+   <a class="btn" href="Nexus_phim/assets/film.mp4" download="Nexus_The_Future.mp4">Tải MP4</a>
+   <span id="time" aria-live="off">0:00 / --:--</span>
+  </div>
+  <h3 style="margin:12px 0 8px;font-size:15px">Danh sách cảnh theo kịch bản</h3>
+  <div id="scenes" class="scenes"></div>
+  <p class="muted" style="font-size:13px;margin:12px 0 0">Video minh họa đồ họa chuyển động; các mốc cảnh tương tác nhảy trực tiếp tới từng phân đoạn trong kịch bản.</p>
+ </section>
+
+ <section aria-label="Các phân hệ trong dự án">
+  <h2 style="margin-top:26px">Các phân hệ của NHOM21_DETAI</h2>
+  <div class="portal-grid">
+   <a class="portal-card" href="http://127.0.0.1:8765/">
+    <div>
+     <span class="tag">Hệ thống chính · SQLite</span>
+     <strong>Nexus Unified · Điều hành hợp nhất</strong>
+     <small>Kết hợp đầy đủ chức năng Chủ tịch &amp; Giám đốc, 3D 7 tầng, giao việc, duyệt hồ sơ, họp tiến độ, CSV &amp; Daily Brief trên http://127.0.0.1:8765/.</small>
+    </div>
+   </a>
+   <a class="portal-card" href="http://127.0.0.1:8765/dance" style="border-color:#7d3fe0">
+    <div>
+     <span class="tag" style="color:#00e5ff">Giải trí · Sân khấu Neon</span>
+     <strong>Nexus Dance Studio</strong>
+     <small>Khu vực giải trí với sân khấu LED neon hiện đại và trình phát video nexus_dance.mp4 đầy đủ điều khiển.</small>
+    </div>
+   </a>
+   <a class="portal-card" href="Nexus_phim/index.html">
+    <div>
+     <span class="tag">Trình chiếu độc lập</span>
+     <strong>Nexus – The Future (Phim gốc)</strong>
+     <small>Trang phát video giới thiệu độc lập kèm danh sách phân cảnh kịch bản và tệp film.mp4 gốc.</small>
+    </div>
+   </a>
+   <a class="portal-card" href="Tổng hợp/Nexus_Headquarters_Giam_Doc_Hoan_Chinh.html">
+    <div>
+     <span class="tag">Bản độc lập · Offline</span>
+     <strong>Trụ sở – Giám đốc</strong>
+     <small>Phiên bản HTML độc lập cho Giám đốc (lưu cục bộ trên trình duyệt, không đồng bộ SQLite).</small>
+    </div>
+   </a>
+   <a class="portal-card" href="Tổng hợp/Nexus_Studio_Van_Hanh_Cap_Nhat.html">
+    <div>
+     <span class="tag">Bản độc lập · Offline</span>
+     <strong>Văn phòng Chủ tịch</strong>
+     <small>Phiên bản HTML độc lập cho Chủ tịch (lưu cục bộ trên trình duyệt, không đồng bộ SQLite).</small>
+    </div>
+   </a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ NHOM21_DETAI · Nexus Game Studio · Chỉ phục vụ trên localhost (127.0.0.1:8765). Toàn bộ tài nguyên và mã nguồn gốc được bảo toàn.
+</footer>
+
+<script>
+const film=document.querySelector('#film');
+const scenes=[
+ [0,'Toàn cảnh Nexus'],
+ [20,'Nhân viên đến công ty'],
+ [40,'Họp và giao dự án'],
+ [60,'Thiết kế và lập trình'],
+ [90,'Animation và âm thanh'],
+ [120,'Cảnh báo AI'],
+ [140,'Phối hợp xử lý'],
+ [160,'Duyệt thành phẩm']
+];
+const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'--:--';
+const buttons=scenes.map(([s,name])=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=`${fmt(s)} · ${name}`;
+ b.onclick=()=>{if(film.readyState){film.currentTime=Math.min(s,film.duration||s);film.play().catch(()=>{})}};
+ document.querySelector('#scenes').append(b);
+ return b;
+});
+function update(){
+ document.querySelector('#time').textContent=`${fmt(film.currentTime)} / ${fmt(film.duration)}`;
+ buttons.forEach((b,i)=>b.classList.toggle('active',film.currentTime>=scenes[i][0]&&(i===scenes.length-1||film.currentTime<scenes[i+1][0])));
+}
+film.addEventListener('timeupdate',update);
+film.addEventListener('loadedmetadata',update);
+document.querySelector('#play').onclick=()=>film.paused?film.play().catch(()=>{}):film.pause();
+document.querySelector('#full').onclick=()=>{if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()};
+update();
+</script>
+</body>
+</html>
