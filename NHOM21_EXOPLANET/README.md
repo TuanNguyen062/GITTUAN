@@ -1,24 +1,15 @@
 # Nhóm 21 — Exoplanet
 
-Dự án Exoplanet (kèm các thành phần NEXUS) được chia sẻ từ `NHOM21DETAI_EXOPLANET_FULL.zip`.
+> Trạng thái: thư mục chia sẻ đã được tạo trên nhánh `upload-nhom21-exoplanet`; mã nguồn và tài nguyên **chưa được tải lên**. Không sử dụng nhánh này để chạy dự án cho đến khi tải đủ file.
 
-## Khởi chạy
+Nguồn: `NHOM21DETAI_EXOPLANET_FULL.zip`.
 
-Yêu cầu Node.js.
+## Hướng dẫn khi tải mã nguồn lên
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
+1. Giải nén ZIP trên máy.
+2. Dùng bộ mã nguồn ở cấp gốc ZIP (gồm `src/`, `public/`, `server.ts`, `package.json`, v.v.).
+3. Không tải lên `.aistudio/`, `data/`, bản dự phòng `NEXUS_PROJECT/`, hoặc file chứa API key.
+4. Tải toàn bộ mã nguồn vào thư mục `NHOM21_EXOPLANET/` trên nhánh này.
+5. Tạo Pull Request vào `main` sau khi kiểm tra đủ nội dung.
 
-Điền `GEMINI_API_KEY` vào `.env.local` nếu sử dụng chức năng Gemini. Không commit API key hoặc file `.env.local` lên GitHub.
-
-## Nội dung
-
-- `src/`: mã nguồn React, TypeScript và game Exoplanet.
-- `public/`: assets, âm thanh, hình ảnh, video.
-- `server.ts`: Express server.
-- `package.json`: scripts và dependencies.
-
-Dữ liệu trạng thái cá nhân, bản sao dự án cũ trong `NEXUS_PROJECT/` và log AI Studio không nằm trong bản chia sẻ này.
+Để chạy sau khi tải đủ: `npm install` và `npm run dev`. Sử dụng `.env.example` làm mẫu cấu hình; không công khai khóa bí mật.
