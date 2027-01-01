@@ -1,0 +1,32 @@
+NHOM21_DETAI — HƯỚNG DẪN KHỞI CHẠY DỰ ÁN NEXUS GAME STUDIO
+======================================================================
+
+1. KHỞI CHẠY NHANH (1-CLICK TRÊN WINDOWS)
+   - Nháy đúp tệp start_nexus.bat tại thư mục gốc d:\NHOM21_DETAI\.
+   - Trình duyệt sẽ tự mở http://127.0.0.1:8765/ (Hệ thống điều hành hợp nhất).
+
+2. KHỞI CHẠY BẰNG TERMINAL (THỦ CÔNG)
+   Mở PowerShell hoặc Command Prompt tại thư mục Nexus_Unified:
+   - Bước 1 (nếu chưa có môi trường ảo .venv):
+     python -m venv .venv
+   - Bước 2 (cài thư viện từ requirements.txt):
+     .venv\Scripts\python.exe -m pip install -r requirements.txt
+   - Bước 3 (khởi chạy server Flask + SQLite):
+     .venv\Scripts\python.exe server.py
+   - Bước 4: Mở trình duyệt tại http://127.0.0.1:8765/
+
+3. CÁC ĐƯỜNG DẪN CHÍNH KHI SERVER ĐANG CHẠY
+   - Hệ thống điều hành hợp nhất (Chủ tịch & Giám đốc + 3D 7 tầng): http://127.0.0.1:8765/
+   - Trang chủ tích hợp Nexus – The Future: http://127.0.0.1:8765/home
+   - Khu vực giải trí Nexus Dance Studio (sân khấu neon): http://127.0.0.1:8765/dance
+   - Trình phát phim Nexus – The Future: http://127.0.0.1:8765/future/
+   - Bản HTML độc lập (Giám đốc): http://127.0.0.1:8765/legacy/Nexus_Headquarters_Giam_Doc_Hoan_Chinh.html
+   - Bản HTML độc lập (Chủ tịch): http://127.0.0.1:8765/legacy/Nexus_Studio_Van_Hanh_Cap_Nhat.html
+
+   (Đặt video nexus_dance.mp4 tại Nexus_Unified\assets\videos\nexus_dance.mp4 hoặc Nexus_Unified\assets\nexus_dance.mp4 để phát trong Nexus Dance Studio; nhạc tải lên được lưu tại Nexus_Unified\assets\music\.)
+
+4. LƯU Ý QUAN TRỌNG
+   - Dữ liệu nhân viên (28 người), nhiệm vụ, dự án, hồ sơ phê duyệt, lịch sử và báo cáo Daily Brief được đồng bộ tập trung trong SQLite (Nexus_Unified\nexus.db).
+   - Không cần API key để sử dụng toàn bộ chức năng điều hành, 3D, báo cáo CSV/TXT và trợ lý cục bộ.
+   - Bản sao lưu mã nguồn gốc được lưu tại _backup_original. Các thư mục gốc (Nexus_Chủ tịch_Giám đốc_Công ty, Nexus_phim, Tổng hợp) và video film.mp4 được giữ nguyên.
+   - Hệ thống chỉ phục vụ trên localhost (127.0.0.1:8765).

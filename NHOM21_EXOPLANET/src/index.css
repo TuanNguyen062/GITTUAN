@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --nexus-bg: #050510;
+    --nexus-purple: #A855F7;
+    --nexus-blue: #2563EB;
+    --nexus-cyan: #00F5FF;
+    --nexus-pink: #FF2DAA;
+    --nexus-text: #EAF6FF;
+  }
+
+  html,
+  body {
+    background-color: #050510;
+    color: #EAF6FF;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek scrollbar for dark cyber studio */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 5, 16, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 245, 255, 0.6);
+}
+
+/* Cyber range slider */
+input[type="range"].nexus-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].nexus-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(234, 246, 255, 0.14);
+}
+
+input[type="range"].nexus-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #00F5FF;
+  border: 2px solid #050510;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.75);
+  margin-top: -4.5px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].nexus-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #EAF6FF;
+}
+
+@keyframes nexus-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes nexus-holo-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-nexus-scan {
+  animation: nexus-holo-scan 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nexus-scan,
+  .motion-safe-only {
+    animation: none !important;
+    transition: none !important;
+  }
+}

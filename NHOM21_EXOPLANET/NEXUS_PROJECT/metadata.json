@@ -1,0 +1,6 @@
+{
+  "name": "NHOM21_DETAI · Nexus Game Studio & Nexus Dance Studio",
+  "description": "Cổng thông tin Nexus Game Studio và sân khấu giải trí, trình diễn vũ đạo kỹ thuật số Nexus Dance Studio thuộc dự án NHOM21_DETAI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

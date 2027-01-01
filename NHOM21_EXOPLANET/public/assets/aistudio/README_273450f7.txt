@@ -1,0 +1,9 @@
+NEXUS — chạy độc lập trên máy cá nhân
+Cài Python 3, mở terminal tại thư mục giải nén.
+python -m pip install -r requirements.txt
+python server.py
+Mở http://127.0.0.1:8765 trong Chrome hoặc Edge.
+Chọn chế độ Chủ tịch/Giám đốc trên cùng trang. Dữ liệu SQLite dùng chung.
+Nên chỉ mở một tab điều hành để tránh xung đột cập nhật. Hai chế độ không phải phân quyền bảo mật; dùng chung các chức năng. Dữ liệu cũ không tự nhập.
+AI tùy chọn: đặt biến môi trường OPENAI_API_KEY và OPENAI_MODEL (model được tài khoản API hỗ trợ) trước khi chạy server. Không gửi khóa cho người khác. API có thể mất phí; nếu chưa đủ tuổi hãy nhờ phụ huynh hoặc giáo viên hỗ trợ cấu hình. Khi hỏi AI, dữ liệu nhiệm vụ, hồ sơ và thông số máy được gửi đến API; không nhập thông tin bí mật. Không có khóa vẫn dùng được các lệnh truy vấn định sẵn.
+GPU chỉ đọc được nếu có nvidia-smi; SSH/repo chưa tích hợp. Báo cáo lịch chạy khi trang mở, so sánh 24h cần tích lũy dữ liệu. Chỉ phục vụ localhost, không triển khai công khai.
